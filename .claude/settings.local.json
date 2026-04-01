@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npx skills:*)",
+      "Bash(pnpm dev:*)",
+      "Bash(pnpm install:*)",
+      "Bash(start:*)",
+      "Bash(cp \"assets/f1.jpg\" \"client/public/f1-before.jpg\")",
+      "Bash(cp \"assets/f1 \\(1\\).jpg\" \"client/public/f1-after.jpg\")",
+      "Bash(cp \"assets/f1 \\(2\\).jpg\" \"client/public/f1-after2.jpg\")",
+      "Bash(cp \"assets/f2.jpg\" \"client/public/f2-before.jpg\")",
+      "Bash(cp \"assets/f2 \\(1\\).jpg\" \"client/public/f2-after.jpg\")",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
