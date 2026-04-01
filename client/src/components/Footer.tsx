@@ -1,6 +1,6 @@
 // Design: Pacific Northwest Architectural — Navy background, gold accents, editorial layout
 import { Link } from "wouter";
-import { COMPANY, SERVICE_AREAS, NAV_LINKS, SERVICES } from "@/lib/data";
+import { COMPANY, SERVICE_AREAS, NAV_LINKS, SERVICES, IMAGES } from "@/lib/data";
 import { Phone, Mail, MapPin, Shield, ExternalLink } from "lucide-react";
 
 export default function Footer() {
@@ -12,9 +12,11 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gold rounded flex items-center justify-center">
-                <span className="text-navy font-serif text-lg font-bold">M</span>
-              </div>
+              <img
+                src={IMAGES.logoIcon}
+                alt="Medina Painting"
+                className="h-10 w-10 object-contain brightness-0 invert"
+              />
               <div>
                 <div className="font-serif text-xl">Medina Painting</div>
                 <div className="text-[10px] tracking-[0.2em] uppercase text-gold">Est. 2010</div>

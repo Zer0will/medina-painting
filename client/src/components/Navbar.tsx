@@ -1,7 +1,7 @@
 // Design: Pacific Northwest Architectural — Sticky nav with gold accent, serif logo, clean links
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { COMPANY, NAV_LINKS } from "@/lib/data";
+import { COMPANY, NAV_LINKS, IMAGES } from "@/lib/data";
 import { Phone, Menu, X } from "lucide-react";
 
 export default function Navbar() {
@@ -34,10 +34,14 @@ export default function Navbar() {
     >
       <div className="container flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-navy rounded flex items-center justify-center">
-            <span className="text-white font-serif text-lg font-bold">M</span>
-          </div>
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <img
+            src={IMAGES.logoIcon}
+            alt="Medina Painting"
+            className={`h-10 w-10 object-contain transition-all duration-300 ${
+              scrolled ? "" : "brightness-0 invert"
+            }`}
+          />
           <div className="flex flex-col">
             <span
               className={`font-serif text-xl leading-tight transition-colors duration-300 ${
