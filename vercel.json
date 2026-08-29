@@ -1,4 +1,10 @@
 {
+  "buildCommand": "pnpm run build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist/public",
+  "rewrites": [
+    { "source": "/((?!assets/|robots.txt|sitemap.xml|llms.txt).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
