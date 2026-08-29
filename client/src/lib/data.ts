@@ -19,11 +19,12 @@ export const SERVICE_AREAS = {
 };
 
 export const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/90669572/8XuRPpdSGtWXWjBZWD9Ua5/hero-banner-k2xHC5PK5e9xMZBVWGJDPQ.webp",
-  interior: "https://d2xsxph8kpxj0f.cloudfront.net/90669572/8XuRPpdSGtWXWjBZWD9Ua5/interior-painting-e3ghj5KCjvg5vegossPFT5.webp",
-  exterior: "https://d2xsxph8kpxj0f.cloudfront.net/90669572/8XuRPpdSGtWXWjBZWD9Ua5/exterior-painting-Qf28AWabq9rJwNqhe7BYNw.webp",
-  cabinet: "https://d2xsxph8kpxj0f.cloudfront.net/90669572/8XuRPpdSGtWXWjBZWD9Ua5/cabinet-painting-DGe2yPBMQX3kE4FCFXPxzd.webp",
-  team: "https://d2xsxph8kpxj0f.cloudfront.net/90669572/8XuRPpdSGtWXWjBZWD9Ua5/about-team-nfzJDcDezWGJ4bP4Bt4mLg.webp",
+  // Use checked-in public assets. The prior CloudFront URLs returned 403s in production.
+  hero: "/f1-after.jpg",
+  interior: "/f5-after.jpg",
+  exterior: "/f2-after.jpg",
+  cabinet: "/f4-after.jpg",
+  team: "/f3.jpg",
   // Unsplash images for gallery & secondary sections
   gallery: [
     { src: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80", title: "Modern Living Room", category: "Interior" },
