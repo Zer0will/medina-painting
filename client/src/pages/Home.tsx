@@ -154,7 +154,7 @@ function ServicesSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {SERVICES.map((service, i) => (
             <AnimatedSection key={service.id} delay={i * 100}>
-              <Link href="/services" className="block group">
+              <Link href={`/services#${service.id}`} className="block group">
                 <div className="bg-white border border-border rounded-lg overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-1 h-full">
                   <div className="aspect-[4/3] overflow-hidden">
                     <img

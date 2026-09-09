@@ -11,7 +11,8 @@ import {
   CheckCircle,
   Send,
 } from "lucide-react";
-import { toast } from "sonner";
+import { useSearch } from "wouter";
+import { sendEstimate } from "@/lib/inquiry";
 
 function AnimatedSection({
   children,
@@ -39,11 +40,18 @@ function AnimatedSection({
 }
 
 export default function Contact() {
+  const query = useSearch();
+  const requestedService = new URLSearchParams(query).get("service") || "";
+  const serviceAliases: Record<string, string> = { "color-consultation": "color", "deck-staining": "deck" };
+  const service = serviceAliases[requestedService] || requestedService;
+  const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() || "";
+  const [error, setError] = useState("");
+  const [draftOpened, setDraftOpened] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    projectType: "",
+    projectType: ["interior", "exterior", "cabinet", "commercial", "deck", "color", "other"].includes(service) ? service : "",
     address: "",
     timeline: "",
     message: "",
@@ -51,15 +59,25 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    setError("");
+    if (!endpoint) {
+      const body = Object.entries(formData).map(([key, value]) => `${key}: ${value}`).join("\n");
+      window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent("Painting estimate request")}&body=${encodeURIComponent(body)}`;
+      setDraftOpened(true);
+      return;
+    }
     setSubmitting(true);
-    // Simulate form submission
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await sendEstimate(endpoint, formData);
       setSubmitted(true);
-      toast.success("Thank you! We'll be in touch within 24 hours.");
-    }, 1500);
+    } catch {
+      setError("Your request could not be sent. Please try again or use the email and phone links below. Your details are still here.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -73,7 +91,7 @@ export default function Contact() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+      <section className="relative pt-28 pb-12 lg:pt-36 lg:pb-16 overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={IMAGES.hero}
@@ -90,7 +108,7 @@ export default function Contact() {
             </h1>
             <p className="text-white/70 text-lg leading-relaxed">
               Ready to transform your space? Fill out the form below or give us
-              a call. We respond to all inquiries within 24 hours.
+              a call to discuss your project.
             </p>
           </div>
         </div>
@@ -103,17 +121,16 @@ export default function Contact() {
             {/* Form */}
             <div className="lg:col-span-3">
               <AnimatedSection>
-                <div className="bg-white border border-border rounded-lg p-8 lg:p-10 shadow-sm">
+                <div className="bg-white border border-border rounded-lg p-5 sm:p-8 lg:p-10 shadow-sm">
                   <h2 className="text-2xl font-serif text-navy mb-2">
                     Request Your Free Estimate
                   </h2>
                   <p className="text-charcoal-light text-sm mb-8">
-                    Tell us about your project and we'll get back to you with a
-                    detailed, no-obligation estimate.
+                    {endpoint ? "Tell us about your project to request an estimate." : "Fill in your project details, then open an email draft. You send the request from your email app."}
                   </p>
 
                   {submitted ? (
-                    <div className="text-center py-12">
+                    <div role="status" className="text-center py-12">
                       <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="w-8 h-8 text-green-600" />
                       </div>
@@ -121,20 +138,23 @@ export default function Contact() {
                         Thank You!
                       </h3>
                       <p className="text-charcoal-light">
-                        We've received your request and will be in touch within
-                        24 hours.
+                        Your request was sent successfully. Medina Painting can follow up using your contact details.
                       </p>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="space-y-5">
+                    <form onSubmit={handleSubmit} aria-busy={submitting} className="space-y-5">
+                      {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
+                      {draftOpened && <p role="status" className="text-navy text-sm">Your email app should open with a draft. Press Send there to deliver it. If it did not open, email {COMPANY.email} or call {COMPANY.phone}.</p>}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-sm font-medium text-navy mb-1.5">
+                          <label htmlFor="estimate-name" className="block text-sm font-medium text-navy mb-1.5">
                             Full Name *
                           </label>
                           <input
                             type="text"
+                            id="estimate-name"
                             name="name"
+                            autoComplete="name"
                             required
                             value={formData.name}
                             onChange={handleChange}
@@ -143,12 +163,14 @@ export default function Contact() {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-navy mb-1.5">
+                          <label htmlFor="estimate-phone" className="block text-sm font-medium text-navy mb-1.5">
                             Phone Number *
                           </label>
                           <input
                             type="tel"
+                            id="estimate-phone"
                             name="phone"
+                            autoComplete="tel"
                             required
                             value={formData.phone}
                             onChange={handleChange}
@@ -159,12 +181,14 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-navy mb-1.5">
-                          Email Address *
+                        <label htmlFor="estimate-email" className="block text-sm font-medium text-navy mb-1.5">
+                            Email Address *
                         </label>
                         <input
                           type="email"
-                          name="email"
+                          id="estimate-email"
+                            name="email"
+                            autoComplete="email"
                           required
                           value={formData.email}
                           onChange={handleChange}
@@ -175,10 +199,11 @@ export default function Contact() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-sm font-medium text-navy mb-1.5">
+                          <label htmlFor="estimate-projectType" className="block text-sm font-medium text-navy mb-1.5">
                             Project Type
                           </label>
                           <select
+                            id="estimate-projectType"
                             name="projectType"
                             value={formData.projectType}
                             onChange={handleChange}
@@ -197,10 +222,11 @@ export default function Contact() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-navy mb-1.5">
+                          <label htmlFor="estimate-timeline" className="block text-sm font-medium text-navy mb-1.5">
                             Preferred Timeline
                           </label>
                           <select
+                            id="estimate-timeline"
                             name="timeline"
                             value={formData.timeline}
                             onChange={handleChange}
@@ -216,12 +242,14 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-navy mb-1.5">
-                          Property Address
+                        <label htmlFor="estimate-address" className="block text-sm font-medium text-navy mb-1.5">
+                            Property Address
                         </label>
                         <input
                           type="text"
-                          name="address"
+                          id="estimate-address"
+                            name="address"
+                            autoComplete="street-address"
                           value={formData.address}
                           onChange={handleChange}
                           className="w-full px-4 py-3 border border-border rounded bg-slate-bg text-charcoal text-sm focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all"
@@ -230,11 +258,12 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-navy mb-1.5">
-                          Project Details
+                        <label htmlFor="estimate-message" className="block text-sm font-medium text-navy mb-1.5">
+                            Project Details
                         </label>
                         <textarea
-                          name="message"
+                          id="estimate-message"
+                            name="message"
                           rows={4}
                           value={formData.message}
                           onChange={handleChange}
@@ -252,7 +281,7 @@ export default function Contact() {
                           "Sending..."
                         ) : (
                           <>
-                            Send Request
+                            {endpoint ? "Send request" : "Open email draft"}
                             <Send className="w-4 h-4" />
                           </>
                         )}
@@ -301,7 +330,7 @@ export default function Contact() {
                             {COMPANY.email}
                           </div>
                           <div className="text-xs text-charcoal-light">
-                            We reply within 24 hours
+                            Email your project details
                           </div>
                         </div>
                       </a>
@@ -318,19 +347,19 @@ export default function Contact() {
                         <Clock className="w-5 h-5 text-gold" />
                       </div>
                       <div className="text-sm">
-                        <div className="flex justify-between mb-1">
+                        <div className="flex justify-between gap-6 mb-1">
                           <span className="text-charcoal">Mon – Fri</span>
                           <span className="text-navy font-medium">
                             7:00 AM – 6:00 PM
                           </span>
                         </div>
-                        <div className="flex justify-between mb-1">
+                        <div className="flex justify-between gap-6 mb-1">
                           <span className="text-charcoal">Saturday</span>
                           <span className="text-navy font-medium">
                             8:00 AM – 4:00 PM
                           </span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex justify-between gap-6">
                           <span className="text-charcoal">Sunday</span>
                           <span className="text-charcoal-light">Closed</span>
                         </div>
@@ -388,7 +417,7 @@ export default function Contact() {
       <section className="h-[400px] lg:h-[500px] relative">
         <iframe
           title="Medina Painting Inc. service area"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d85520.45!2d-122.3774!3d47.8107!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490194f5a0c0f0b%3A0x5e4d6f8a8f8a8f8a!2sMedina+Painting+Inc!5e0!3m2!1sen!2sus!4v1"
+          src="https://maps.google.com/maps?q=Edmonds+WA&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}

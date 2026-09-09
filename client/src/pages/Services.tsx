@@ -101,7 +101,7 @@ export default function Services() {
                       </div>
                     )}
                     <Link
-                      href="/contact"
+                      href={`/contact?service=${service.id}`}
                       className="inline-flex items-center gap-2 bg-navy hover:bg-navy-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 text-sm"
                     >
                       Get a Free Estimate

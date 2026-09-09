@@ -99,9 +99,7 @@ export default function Gallery() {
               Our Gallery
             </h1>
             <p className="text-white/70 text-lg leading-relaxed">
-              Browse our portfolio of completed projects. From cozy interiors to
-              stunning exteriors, see the quality and craftsmanship that sets us
-              apart.
+              Explore painting styles and finishes. The inspiration grid uses representative imagery; contact us for examples of completed work that match your project.
             </p>
           </div>
         </div>
@@ -116,6 +114,7 @@ export default function Gallery() {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
+                aria-pressed={activeFilter === cat}
                 className={`px-5 py-2 rounded text-sm font-medium transition-all duration-300 ${
                   activeFilter === cat
                     ? "bg-navy text-white shadow-lg"
