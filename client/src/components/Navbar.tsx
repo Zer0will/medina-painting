@@ -21,8 +21,11 @@ export default function Navbar() {
   }, [location]);
 
   useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    document.addEventListener("keydown", onKey);
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
+      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
@@ -117,6 +120,8 @@ export default function Navbar() {
               scrolled ? "text-navy" : "text-white"
             }`}
             aria-label="Open menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             <Menu className="w-6 h-6" />
           </button>
@@ -125,6 +130,9 @@ export default function Navbar() {
 
       {/* ── Mobile overlay — z-[60] sits above the nav bar ── */}
       <div
+        id="mobile-navigation"
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={`lg:hidden fixed inset-0 bg-navy z-[60] transition-all duration-500 ${
           mobileOpen
             ? "opacity-100 pointer-events-auto translate-y-0"

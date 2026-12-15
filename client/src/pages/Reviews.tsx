@@ -139,19 +139,19 @@ export default function Reviews() {
                   <Star key={i} className="w-5 h-5 fill-gold text-gold" />
                 ))}
               </div>
-              <div className="text-charcoal-light text-sm">Average Rating</div>
+              <div className="text-charcoal-light text-sm">Average of selected reviews</div>
             </AnimatedSection>
             <AnimatedSection delay={100}>
               <div className="font-serif text-5xl text-navy mb-2">
-                {totalReviews}+
+                {totalReviews}
               </div>
               <div className="text-charcoal-light text-sm">
-                Verified Reviews
+                Selected reviews
               </div>
             </AnimatedSection>
             <AnimatedSection delay={200}>
-              <div className="font-serif text-5xl text-navy mb-2">100%</div>
-              <div className="text-charcoal-light text-sm">Would Recommend</div>
+              <div className="font-serif text-5xl text-navy mb-2">Your project</div>
+              <div className="text-charcoal-light text-sm">Let’s discuss the right finish</div>
             </AnimatedSection>
           </div>
         </div>
