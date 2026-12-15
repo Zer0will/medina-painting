@@ -64,7 +64,8 @@ function Hero() {
       <div className="absolute inset-0">
         <img
           src={IMAGES.hero}
-          alt="Beautiful Pacific Northwest home with professional paint job"
+          alt="Blue Craftsman-style house surrounded by trees at sunset"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/30" />

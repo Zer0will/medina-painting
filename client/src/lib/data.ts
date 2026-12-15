@@ -20,7 +20,7 @@ export const SERVICE_AREAS = {
 
 export const IMAGES = {
   // Use checked-in public assets. The prior CloudFront URLs returned 403s in production.
-  hero: "/f1-after.jpg",
+  hero: "/images/blue-house-sunset.webp",
   interior: "/f5-after.jpg",
   exterior: "/f2-after.jpg",
   cabinet: "/f4-after.jpg",

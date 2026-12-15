@@ -11,7 +11,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -77,7 +78,7 @@ export default function Navbar() {
                       : "text-white font-semibold"
                     : scrolled
                       ? "text-charcoal hover:text-navy"
-                      : "text-white/80 hover:text-white"
+                      : "text-white hover:text-white"
                 }`}
               >
                 {link.label}
@@ -95,7 +96,7 @@ export default function Navbar() {
             <a
               href={`tel:${COMPANY.phone.replace(/[^0-9]/g, "")}`}
               className={`flex items-center gap-2 text-sm transition-colors duration-300 ${
-                scrolled ? "text-charcoal" : "text-white/90"
+                scrolled ? "text-charcoal" : "text-white"
               }`}
             >
               <Phone className="w-4 h-4" />
@@ -165,7 +166,7 @@ export default function Navbar() {
                 className={`text-2xl font-serif py-3 border-b border-white/10 transition-colors ${
                   location === link.href
                     ? "text-gold"
-                    : "text-white/80 hover:text-white"
+                    : "text-white hover:text-white"
                 }`}
               >
                 {link.label}
@@ -175,7 +176,7 @@ export default function Navbar() {
           <div className="mt-8 flex flex-col gap-4">
             <a
               href={`tel:${COMPANY.phone.replace(/[^0-9]/g, "")}`}
-              className="flex items-center gap-3 text-white/90 text-lg"
+              className="flex items-center gap-3 text-white text-lg"
             >
               <Phone className="w-5 h-5 text-gold" />
               {COMPANY.phone}
